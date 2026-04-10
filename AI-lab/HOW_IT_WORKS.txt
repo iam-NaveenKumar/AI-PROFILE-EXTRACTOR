@@ -1,0 +1,72 @@
+====================================================
+AI PROFILE EXTRACTOR - END-TO-END DOCUMENTATION
+====================================================
+
+1. OVERVIEW
+-----------
+The AI Profile Extractor is a Flask-based microservice that takes unstructured
+natural language text (like self-introductions) and converts it into a 
+structured format (Name, Skills, Education, Experience).
+
+2. SYSTEM ARCHITECTURE
+----------------------
+- Frontend: HTML5, CSS3 (Glassmorphism), Vanilla JavaScript.
+- Backend: Flask (Python Web Framework).
+- NLP Engine: spaCy (Industrial-strength NLP) + Regular Expressions.
+- Storage: Local JSON and CSV files (No database required).
+
+3. THE END-TO-END WORKFLOW
+--------------------------
+
+STEP 1: USER INPUT (Frontend)
+- The user pastes their introduction in the Dashboard.
+- When the "Extract Profile" button is clicked, JavaScript captures the text
+  and sends a POST request to the `/extract-profile` endpoint.
+
+STEP 2: API ROUTING (app.py)
+- Flask receives the JSON payload containing the text.
+- It validates the request (checks for empty text) and passes it to the
+  Extractor module.
+
+STEP 3: NLP PROCESSING (extractor/parser.py)
+- The text is analyzed using a multi-layered approach:
+  a. Entity Recognition: spaCy scans for "PERSON" labels (Preferred for Names).
+  b. Keyword Proactive Search: The system matches text against a predefined 
+     list of technical skills (Python, React, etc.).
+  c. Contextual Regex: The system looks for patterns like "skilled in XX",
+     "YY years", or "student at ZZ" to find skills, experience, and education.
+
+STEP 4: DATA NORMALIZATION
+- The extracted skills are cleaned: duplicates are removed, and casing is 
+  standardized (e.g., "python" -> "Python").
+- A unique timestamp is generated for the current record.
+
+STEP 5: DATA STORAGE (utils/storage.py)
+- The structured data is saved in two formats simultaneously:
+  a. profiles.json: Appended to a structured JSON list for API usage.
+  b. profiles.csv: Converted to a tabular format using Pandas for Excel.
+
+STEP 6: RESPONSE & UI UPDATE
+- The backend sends the structured data back to the browser in JSON format.
+- The UI updates dynamically to show the results in a readable dashboard.
+- The "Download JSON" button is activated, allowing the user to save the
+  individual result as a file.
+
+4. FALLBACK LOGIC
+------------------
+- If the advanced spaCy NLP model is missing, the system automatically 
+  switches to "Regex Fallback Mode". 
+- This ensures the microservice remains functional even on machines without 
+  full NLP libraries installed.
+
+5. TECH STACK
+-------------
+- Python 3.12
+- Flask
+- spaCy (en_core_web_sm)
+- Pandas (for CSV/Data handling)
+- HTML/CSS/JS (for Dashboard)
+
+====================================================
+Designed & Developed for AI-lab
+====================================================

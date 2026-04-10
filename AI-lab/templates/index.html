@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Profile Extractor | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .input-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+            color: white;
+            font-size: 1rem;
+            resize: none;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        button {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s active;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-download {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid var(--glass-border);
+            display: none; /* Hidden by default until result is ready */
+        }
+
+        .btn-download:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        #result {
+            display: none;
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            border-left: 4px solid var(--primary);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .result-item h4 {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-item p, .result-item span {
+            font-size: 1.1rem;
+            color: #f1f5f9;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            margin-right: 0.4rem;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .actions { flex-direction: column; }
+            header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Profile Extractor</h1>
+            <p>Paste a self-introduction and watch the AI structure it for you.</p>
+        </header>
+
+        <div class="glass-card">
+            <div class="input-group">
+                <label for="profileText">User Introduction</label>
+                <textarea id="profileText" placeholder="Hi, I am Naveen, a final year IT student skilled in Python, React and AI. I have completed 2 internships..."></textarea>
+            </div>
+
+            <div class="actions">
+                <button class="btn-primary" id="extractBtn">
+                    <div class="spinner" id="btnSpinner"></div>
+                    <span id="btnText">Extract Profile</span>
+                </button>
+                <button class="btn-download" id="downloadBtn">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Download JSON
+                </button>
+            </div>
+
+            <div id="result">
+                <header style="text-align: left; margin-bottom: 1.5rem;">
+                    <h2 style="font-size: 1.25rem;">Extraction Results</h2>
+                </header>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <h4>Full Name</h4>
+                        <p id="resName">-</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Education</h4>
+                        <p id="resEdu">-</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Experience</h4>
+                        <p id="resExp">-</p>
+                    </div>
+                </div>
+                <div class="result-item" style="margin-top: 1.5rem;">
+                    <h4>Technical Skills</h4>
+                    <div id="resSkills">
+                        <!-- Tags will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const profileText = document.getElementById('profileText');
+        const extractBtn = document.getElementById('extractBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const resultDiv = document.getElementById('result');
+        const spinner = document.getElementById('btnSpinner');
+        const btnText = document.getElementById('btnText');
+
+        let lastResult = null;
+
+        extractBtn.addEventListener('click', async () => {
+            const text = profileText.value.trim();
+            if (!text) {
+                alert("Please enter some text first!");
+                return;
+            }
+
+            // UI State: Loading
+            extractBtn.disabled = true;
+            spinner.style.display = 'block';
+            btnText.textContent = 'Processing...';
+            resultDiv.style.display = 'none';
+            downloadBtn.style.display = 'none';
+
+            try {
+                const response = await fetch('/extract-profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text })
+                });
+
+                const json = await response.json();
+
+                if (json.status === 'success') {
+                    lastResult = json.data;
+                    displayResults(json.data);
+                } else {
+                    alert("Error: " + json.message);
+                }
+            } catch (err) {
+                alert("Failed to connect to the server.");
+            } finally {
+                extractBtn.disabled = false;
+                spinner.style.display = 'none';
+                btnText.textContent = 'Extract Profile';
+            }
+        });
+
+        function displayResults(data) {
+            document.getElementById('resName').textContent = data.name || 'Not found';
+            document.getElementById('resEdu').textContent = data.education || 'Not found';
+            document.getElementById('resExp').textContent = data.experience || 'Not found';
+            
+            const skillsDiv = document.getElementById('resSkills');
+            skillsDiv.innerHTML = '';
+            
+            if (data.skills && data.skills.length > 0) {
+                data.skills.forEach(skill => {
+                    const span = document.createElement('span');
+                    span.className = 'tag';
+                    span.textContent = skill;
+                    skillsDiv.appendChild(span);
+                });
+            } else {
+                skillsDiv.textContent = 'No skills detected';
+            }
+
+            resultDiv.style.display = 'block';
+            downloadBtn.style.display = 'flex';
+        }
+
+        downloadBtn.addEventListener('click', () => {
+            if (!lastResult) return;
+            
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(lastResult, null, 4));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", `profile_${lastResult.name.replace(/\s+/g, '_')}.json`);
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+        });
+    </script>
+</body>
+</html>

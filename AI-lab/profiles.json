@@ -1,0 +1,56 @@
+[
+    {
+        "name": "Naveen",
+        "skills": [
+            "AI",
+            "IT",
+            "Python",
+            "React"
+        ],
+        "experience": "2 internships, completed 2 internships",
+        "education": "a final year IT student",
+        "timestamp": "2026-04-10 11:28:43"
+    },
+    {
+        "name": "Adam",
+        "skills": [
+            "Python"
+        ],
+        "experience": "3 years, worked at a startup for 3 years where I did some coding in Python",
+        "education": "m a student",
+        "timestamp": "2026-04-10 11:35:41"
+    },
+    {
+        "name": "Rahul",
+        "skills": [
+            "CSS",
+            "HTML",
+            "Javascript",
+            "React"
+        ],
+        "experience": "3 years",
+        "education": "Not found",
+        "timestamp": "2026-04-10 11:40:02"
+    },
+    {
+        "name": "Adam",
+        "skills": [
+            "Python"
+        ],
+        "experience": "3 years, worked at a startup for 3 years where I did coding in Python",
+        "education": "m currently a student",
+        "timestamp": "2026-04-10 11:40:34"
+    },
+    {
+        "name": "currently",
+        "skills": [
+            "Javascript",
+            "Machine Learning",
+            "Python",
+            "React"
+        ],
+        "experience": "Not found",
+        "education": "my name is tamil and I am currently a final year Information Technology student",
+        "timestamp": "2026-04-10 11:54:17"
+    }
+]
